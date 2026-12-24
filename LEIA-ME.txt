@@ -1,0 +1,5 @@
+SITE PARA MARI
+1. Extraia o arquivo ZIP.
+2. Abra a pasta e envie o conteúdo para um serviço de hospedagem estática (por exemplo, GitHub Pages ou Netlify).
+3. O arquivo principal é index.html; mantenha a pasta assets junto dele.
+As músicas abrem buscas no YouTube para a Mari escolher e tocar a versão desejada.
