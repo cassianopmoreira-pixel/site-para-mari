@@ -55,6 +55,30 @@ body{background:radial-gradient(ellipse at top,#300609 0,#080808 46rem);overflow
 .top-nav a{background:#151515e8;border-color:#7c191d}
 @media(max-width:650px){.hero.screen{padding:34px 0 20px}.section{padding:25px 0}.card img{height:auto;max-height:36vh;max-height:36svh;object-fit:contain}.book{grid-template-columns:92px 1fr;gap:12px}.card p{font-size:.97rem}.book-controls{gap:7px}.page-btn{padding:10px 12px}}
 @media(max-width:370px){.book{grid-template-columns:1fr}.book img{max-width:110px;margin:auto}}
+
+/* Player local, integrado à identidade visual do site. */
+.custom-player{max-width:440px;text-align:left;padding:15px 16px 11px;background:linear-gradient(145deg,#270b0c,#101010 68%);border:1px solid #882128;border-radius:17px;box-shadow:0 8px 30px #0006}
+.custom-player [hidden]{display:none!important}
+.song-head{display:flex;align-items:center;gap:13px}
+.record{width:57px;height:57px;flex:0 0 57px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#242020 3px 4px);border:1px solid #743139;display:grid;place-items:center;box-shadow:0 3px 10px #0008}
+.record span{display:grid;place-items:center;width:25px;height:25px;background:#b30e21;color:#fff;border-radius:50%;font-size:17px}
+.custom-player.playing .record{animation:record-spin 4s linear infinite}
+@keyframes record-spin{to{transform:rotate(360deg)}}
+.song-info{display:grid;gap:3px;flex:1;min-width:0;font:12px Arial,sans-serif;color:#c6b7b7}
+.song-info strong{font:600 20px Georgia,serif;color:#fff}
+.song-kicker{font:9px Arial,sans-serif;letter-spacing:.12em;color:#ff666c}
+.song-play{width:48px;height:48px;flex:0 0 48px;border:1px solid #fa4a51;border-radius:50%;background:linear-gradient(145deg,#e6353e,#a70816);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 15px #c9172440}
+.song-play:hover{filter:brightness(1.16)}
+.song-play:active{transform:scale(.96)}
+.song-controls{margin-top:12px}
+#songSeek{display:block;width:100%;margin:0;height:18px;cursor:pointer;accent-color:#ed3340}
+.song-time,.song-bottom{display:flex;justify-content:space-between;align-items:center;color:#bfaeae;font:11px Arial,sans-serif}
+.song-time{font-variant-numeric:tabular-nums}
+.song-bottom{margin-top:5px;gap:8px}
+#songMute{display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid #612025;border-radius:50%;color:#f7d2d2;background:#1f1111;cursor:pointer}
+.custom-player audio{width:100%;margin-top:10px}
+@media(max-width:370px){.custom-player{padding:12px}.song-head{gap:9px}.record{width:46px;height:46px;flex-basis:46px}.song-info strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.custom-player.playing .record{animation:none}}
 </style>
 </head>
 <body>
@@ -66,7 +90,19 @@ body{background:radial-gradient(ellipse at top,#300609 0,#080808 46rem);overflow
   <div class="heart">♥</div>
   <h1>Para Mari</h1>
   <p>Guardei aqui algumas fotos, lembranças, músicas e palavras. Cada pedacinho tem um motivo: você.</p>
-  <div class="opening-song"><div class="opening-song-label">UM ARTISTA QUE ME FAZ PENSAR EM VOCÊ</div><div class="opening-song-title">The Weeknd</div></div>
+  <div class="opening-song custom-player" aria-label="Trilha sonora">
+ <div class="song-head">
+  <div class="record" aria-hidden="true"><span>♪</span></div>
+  <div class="song-info"><span class="song-kicker">PARA LER ESCUTANDO</span><strong>Wicked Games</strong><span>The Weeknd</span></div>
+  <button class="song-play" id="songPlay" type="button" hidden aria-label="Tocar Wicked Games"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+ </div>
+ <audio id="mariAudio" controls preload="metadata" src="assets/wicked-games.mp3"></audio>
+ <div class="song-controls" id="songControls" hidden>
+  <input type="range" id="songSeek" min="0" max="1000" value="0" aria-label="Posição da música" disabled>
+  <div class="song-time"><span id="songElapsed">0:00</span><span id="songDuration">–:–</span></div>
+  <div class="song-bottom"><span id="songStatus" aria-live="polite">Aperte play e continue lendo. ♥</span><button type="button" id="songMute" aria-label="Silenciar música" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg></button></div>
+ </div>
+</div>
  </div>
 </header>
 
@@ -153,6 +189,26 @@ body{background:radial-gradient(ellipse at top,#300609 0,#080808 46rem);overflow
  reveal.addEventListener('click',()=>{secret.classList.toggle('show');reveal.textContent=secret.classList.contains('show')?'💗 Guardar essa mensagem no coração':'💌 Tenho uma última coisa para te contar...';if(secret.classList.contains('show'))secret.scrollIntoView({behavior:'smooth',block:'center'});});
  // Um coração aparece ao tocar no fundo, sem atrapalhar os controles.
  document.addEventListener('click',e=>{if(e.target.closest('a,button,.zoomable'))return;const h=document.createElement('span');h.className='heart-pop';h.textContent='♥';h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';h.style.color=['#ff7878','#f9afaf','#e93c3c'][Math.floor(Math.random()*3)];document.body.appendChild(h);setTimeout(()=>h.remove(),1900);});
+})();
+</script>
+
+<script>
+(function(){
+ const audio=document.getElementById('mariAudio');
+ const panel=audio.closest('.custom-player'), play=document.getElementById('songPlay'), seek=document.getElementById('songSeek'), elapsed=document.getElementById('songElapsed'), duration=document.getElementById('songDuration'), status=document.getElementById('songStatus'), mute=document.getElementById('songMute'), controls=document.getElementById('songControls');
+ const time=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'–:–';
+ const playIcon='<svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+ const pauseIcon='<svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+ function sync(){const active=!audio.paused&&!audio.ended;panel.classList.toggle('playing',active);play.innerHTML=active?pauseIcon:playIcon;play.setAttribute('aria-label',active?'Pausar Wicked Games':'Tocar Wicked Games');status.textContent=active?'Tocando enquanto você lê. ♥':audio.ended?'Toque novamente se quiser ouvir. ♥':'Aperte play e continue lendo. ♥';}
+ function progress(){elapsed.textContent=time(audio.currentTime);duration.textContent=time(audio.duration);const known=Number.isFinite(audio.duration)&&audio.duration>0;seek.disabled=!known;if(known)seek.value=Math.round(audio.currentTime/audio.duration*1000);}
+ play.addEventListener('click',async()=>{if(!audio.paused){audio.pause();return;}try{if(audio.ended)audio.currentTime=0;await audio.play();}catch(e){status.textContent='Não foi possível tocar. Tente novamente.';}});
+ seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(seek.value)*audio.duration/1000;});
+ mute.addEventListener('click',()=>{audio.muted=!audio.muted;});
+ audio.addEventListener('volumechange',()=>{mute.setAttribute('aria-pressed',String(audio.muted));mute.setAttribute('aria-label',audio.muted?'Ativar som':'Silenciar música');mute.style.opacity=audio.muted?'.5':'1';});
+ ['play','pause','ended'].forEach(e=>audio.addEventListener(e,sync));
+ ['loadedmetadata','durationchange','timeupdate','seeked'].forEach(e=>audio.addEventListener(e,progress));
+ audio.addEventListener('error',()=>{status.textContent='Áudio indisponível. Confira se a pasta assets foi enviada.';});
+ audio.controls=false;audio.hidden=true;play.hidden=false;controls.hidden=false;progress();sync();
 })();
 </script>
 </body>
